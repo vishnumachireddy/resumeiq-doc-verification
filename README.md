@@ -1,6 +1,8 @@
 # ResumeIQ — AI Document Verification & Resume Intelligence Platform
 
-ResumeIQ is a production-ready, full-stack event-driven platform designed to ingest documents (PDF, DOCX, JPG, PNG), perform deterministic quality checking, run two-pass NLP/CV classification, redact sensitive identifiers (PII compliance), and provide detailed Resume ATS scoring, AI authorship probability ratings, and job-description semantic matching.
+> **Deployment Status:** The previous Vercel link (`doc-nine-alpha.vercel.app`) currently returns **HTTP 404** and needs redeployment or removal from repository settings.
+
+ResumeIQ is a full-stack, event-driven platform designed to ingest documents (PDF, DOCX, JPG, PNG), perform deterministic quality checking, run two-pass NLP/CV classification, redact sensitive identifiers (PII compliance), and provide Resume ATS scoring, heuristic AI-authorship estimation, and job-description semantic matching.
 
 ---
 
@@ -35,7 +37,7 @@ ResumeIQ is a production-ready, full-stack event-driven platform designed to ing
 ## 📂 Directory Structure
 
 ```
-doc_verify/
+resumeiq-doc-verification/
 ├── backend/                  # FastAPI Gateway & Celery Workers
 │   ├── app/
 │   │   ├── api/              # Route endpoints (Auth, Documents, Jobs, Admin)
@@ -105,11 +107,18 @@ If Redis is not installed, the platform uses in-memory multi-threaded task queue
 ---
 
 ## 🧪 Running Automated Tests
-Run unit tests verifying magic-byte headers checks, data redactions, Flesch reading ease, and AI detection estimators:
+Run the 5 unit tests in `backend/tests/test_services.py` (magic-byte header checks, PII redaction, ATS scoring, Flesch reading ease, and AI-likelihood heuristics):
 ```bash
 python -m pytest backend/tests/
 ```
-All 5 tests are fully passed.
+
+---
+
+## ⚠️ Known Limitations & Future Improvements
+- **Environment Configuration:** Copy `.env.example` to `.env` before running Docker Compose so default dev passwords/secrets are overridden.
+- **Deployment:** Redeploy frontend/backend to a persistent host (previous `doc-nine-alpha.vercel.app` returns HTTP 404).
+- **Test Coverage:** Expand beyond the current 5 service-level unit tests to include API integration tests and frontend tests.
+- **License:** MIT License — see [`LICENSE`](LICENSE).
 
 ---
 
